@@ -1,0 +1,303 @@
+@charset "utf-8";
+
+*{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body{
+    background-color: #459cff;
+}
+
+header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #459cff;
+    color: #0c4af5;
+    position: sticky;
+    padding: 0 5rem;
+    top: 0;
+    height: 100px;
+    z-index: 1;
+}
+
+.logo{
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.navbar .menu{
+    display: flex;
+}
+
+.menu-item{
+    position: relative;
+    text-align: center;
+    width: 150px;
+    padding: 1.5rem;
+}
+
+.navbar a{
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    display: block;
+}
+
+.navbar a:hover{
+    color: #ffff00;
+}
+
+.submenu{
+    display: none;
+    top: 100%;
+    left: 0;
+    position: absolute;
+    background-color: #333333;
+    min-width: 180px;
+}
+
+.submenu li{
+    border-bottom:1px solid #555555 ;
+}
+
+.submenu li a{
+    color: #fff;
+    padding: 10px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.submenu li a:hover{
+    background-color: #ffff00;
+    color: rgb(238, 71, 210);
+}
+
+.menu-item:hover .submenu{
+    display: block;
+}
+
+.hero{
+    background-image: url(../img/sky.jpg);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100vh;
+    position: relative;
+}
+
+.hero-content h1{
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #0c4af5;    
+}
+
+.hero-content p{
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #0c4af5;
+}
+
+.cta-btn{
+    background-color: #0c4af5;
+    color: #fff;
+    padding: 0.75rem 2rem;
+    border: 0;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.cta-btn:hover{
+    background-color: #459cff;
+    color: #0c4af5;
+}
+
+/* work */
+.t_work{
+    text-align: center;
+    background-color: #459cff;
+    padding-top: 20px;
+}
+
+.t_work h1{
+    color: #0c4af5;
+    font-size: 3rem;
+    padding-top: 20px;
+}   
+
+.work{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;/* height: 100vh; */
+    gap: 50px;
+}
+
+.hexa{
+    width: 300px;
+    height: 300px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.hexa:hover{
+    transform: translateY(-40px);
+}
+
+.shape{
+    clip-path: polygon(30% 0%, 70% 0%, 100% 50%, 70% 100%, 30% 100%, 0% 50%);    /* 특정모양으로 잘라내는 역할 */
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.shape img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cap{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    transition: 0.5s;
+}
+
+.hexa:hover .cap{
+    opacity: 1;
+}
+
+.hexa:nth-child(1) .cap{
+    background: linear-gradient(to top, rgba(221,7,210),transparent);
+}
+
+.hexa:nth-child(2) .cap{
+    background: linear-gradient(to top, rgba(221,7,210),transparent);
+}
+
+.hexa:nth-child(3) .cap{
+    background: linear-gradient(to top, rgba(221,7,210),transparent);
+}
+
+/* 소개섹션 */
+
+.about{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #e0e0e0;
+}
+.section-inner{
+    width: 1280px;
+    min-height: 100vh;
+}
+
+.accordion-content{
+    display: flex;
+    height: 100%;
+}
+
+/* 현재는 비어있지만, 확장이 가능하다. */ 
+.focus{
+    flex: 1;  /* 공간을 하나로 차지한다 */
+    background-color: #f0e7e7;
+}
+
+.accordion{
+    flex: 4;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.accordion * {
+    transition: all 0.5s ease;
+}
+
+.accordion li{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    cursor: pointer;
+    position: relative;
+    color: #333333;
+    border-right: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.accordion li:nth-child(1){
+    background-color: #42ac8c;
+}
+
+.accordion li:nth-child(2){
+    background-color: #acaa42;
+}
+
+.accordion li:nth-child(3){
+    background-color: #426dac;
+}
+
+.accordion li:last-child{
+    border-right: none;
+}
+
+.accordion li:hover{
+    flex: 4;
+}
+
+.accordion:hover li:not(:hover){
+    flex: 0.8;
+}
+
+/* li:not(:hover)
+: 한개의 li 위에 마우스를 올려 놓은것
+not(:hover) : 마우스 안올린 것 */
+
+.number{
+    font-size: 5rem;
+    font-weight: bold;
+}
+
+.info{
+    transform: translate(50px);
+}
+
+.info h2{
+    margin: 2rem;
+}
+
+.info p{
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    line-height: 1.6;
+}
+.accordion li:hover .info{
+    transform: translateY(0)
+}
+
+.accordion li:hover .info p{
+    opacity: 1;
+    max-height: 200px;
+    margin-top: 10px;
+}
